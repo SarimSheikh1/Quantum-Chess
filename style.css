@@ -1,0 +1,323 @@
+:root {
+    --bg-color: #050508;
+    --board-bg: #0a0a12;
+    --square-dark: #12121a;
+    --square-light: #1f1f2e;
+    --neon-cyan: #00f3ff;
+    --neon-pink: #ff0055;
+    --neon-green: #00ff41;
+    --text-color: #e0e0e0;
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Courier New', Courier, monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+#app {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1400px;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+#particles-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Typography & Glows */
+.glow-text {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan), 0 0 80px var(--neon-cyan);
+    margin-bottom: 2rem;
+    letter-spacing: 2px;
+}
+
+.glow-text.pink {
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px var(--neon-pink), 0 0 40px var(--neon-pink), 0 0 80px var(--neon-pink);
+}
+
+h3 {
+    font-family: var(--font-heading);
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    color: var(--neon-cyan);
+}
+
+/* Sidebars */
+.sidebar {
+    flex: 1;
+    padding: 1rem;
+    max-width: 300px;
+    background: rgba(10, 10, 18, 0.8);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    box-shadow: inset 0 0 20px rgba(0, 243, 255, 0.05);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.controls, .status-box, .decoherence-logs {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #aaa;
+}
+
+select {
+    background: #000;
+    color: var(--neon-cyan);
+    border: 1px solid var(--neon-cyan);
+    padding: 0.5rem;
+    width: 100%;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+}
+
+.status-box {
+    padding: 1rem;
+    border: 1px solid var(--neon-pink);
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 5px var(--neon-pink);
+    box-shadow: inset 0 0 15px rgba(255, 0, 85, 0.2);
+}
+
+/* Logs */
+#log-list {
+    list-style: none;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+#log-list li {
+    margin-bottom: 0.5rem;
+    border-left: 2px solid var(--neon-cyan);
+    padding-left: 0.5rem;
+}
+
+#log-list li.collapse-log {
+    border-left-color: var(--neon-pink);
+    color: #ffb3d9;
+}
+
+/* Buttons */
+.cyber-btn {
+    background: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 0.8rem 1.5rem;
+    font-family: var(--font-heading);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.cyber-btn:hover {
+    background: var(--neon-cyan);
+    color: #000;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+/* Main Board Area */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+#active-timer {
+    position: absolute;
+    top: -40px;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--neon-pink), 0 0 20px var(--neon-pink);
+    transition: color 0.3s ease;
+}
+
+#active-timer.warning {
+    color: #ff0000;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+    animation: flash 0.5s infinite alternate;
+}
+
+@keyframes flash {
+    from { opacity: 1; }
+    to { opacity: 0.5; }
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    grid-template-rows: repeat(8, 1fr);
+    width: 600px;
+    height: 600px;
+    background: var(--board-bg);
+    border: 4px solid var(--neon-cyan);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.3), inset 0 0 50px rgba(0, 243, 255, 0.1);
+    position: relative;
+}
+
+.square {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.square.dark {
+    background: var(--square-dark);
+}
+
+.square.light {
+    background: var(--square-light);
+}
+
+.square:hover {
+    box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+.square.selected {
+    background: rgba(0, 243, 255, 0.3);
+    box-shadow: inset 0 0 20px var(--neon-cyan);
+}
+
+.square.valid-move {
+    box-shadow: inset 0 0 20px var(--neon-green);
+}
+.square.valid-move::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: var(--neon-green);
+    border-radius: 50%;
+    opacity: 0.5;
+    box-shadow: 0 0 10px var(--neon-green);
+}
+
+/* Pieces */
+.piece {
+    position: absolute;
+    font-size: 3.5rem;
+    user-select: none;
+    z-index: 2;
+    transition: transform 0.2s ease, opacity 0.3s ease;
+}
+
+.piece.white {
+    color: #fff;
+    text-shadow: 0 0 5px #fff, 0 0 15px var(--neon-cyan);
+}
+
+.piece.black {
+    color: #ffd700; /* Gold for contrast against dark background? Or maybe Magenta */
+    text-shadow: 0 0 5px #fff, 0 0 15px var(--neon-pink);
+}
+
+/* Quantum Superposition (Ghosting) */
+.piece.ghost {
+    opacity: 0.4;
+    filter: blur(0.5px);
+    animation: shimmer 1.5s infinite alternate;
+}
+
+@keyframes shimmer {
+    0% { opacity: 0.3; transform: scale(0.95); }
+    100% { opacity: 0.6; transform: scale(1.05); }
+}
+
+.piece.ghost.white {
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.8);
+}
+.piece.ghost.black {
+    text-shadow: 0 0 20px rgba(255, 0, 85, 0.8);
+}
+
+/* Entanglement Indicators */
+.entanglement-line {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+.entanglement-item {
+    padding: 0.5rem;
+    border: 1px dashed var(--neon-pink);
+    margin-bottom: 0.5rem;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Modals */
+.modal {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal.hidden {
+    display: none;
+}
+
+.modal-content {
+    background: var(--board-bg);
+    padding: 3rem;
+    border: 2px solid var(--neon-pink);
+    box-shadow: 0 0 40px rgba(255, 0, 85, 0.5);
+    text-align: center;
+    border-radius: 8px;
+}
+
+.hidden {
+    display: none !important;
+}
