@@ -162,6 +162,10 @@ select {
     flex-direction: column;
     align-items: center;
     position: relative;
+    flex: 2;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 2rem;
 }
 
 #active-timer {
